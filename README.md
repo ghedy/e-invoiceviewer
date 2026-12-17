@@ -4,7 +4,7 @@
 
 **Apri e stampa le fatture elettroniche italiane dai messaggi di Thunderbird o Outlook classico per Windows.**
 
-Leggi XML e P7M con il foglio di stile AssoSoftware, consulta i PDF incorporati e stampa soltanto la fattura selezionata. L’elaborazione avviene sul tuo dispositivo, senza inviare le fatture a servizi esterni.
+Leggi XML e P7M con il foglio di stile AssoSoftware, consulta i PDF incorporati e stampa soltanto la fattura selezionata. L’elaborazione avviene sul tuo dispositivo, con download facoltativo degli originali.
 
 **[Installa e-Invoice Viewer per Thunderbird](https://addons.thunderbird.net/addon/e-invoice-viewer/)**
 
@@ -14,7 +14,7 @@ Leggi XML e P7M con il foglio di stile AssoSoftware, consulta i PDF incorporati 
 
 | Programma di posta | Versione | Pacchetto e istruzioni |
 | --- | --- | --- |
-| Thunderbird 128 o successivo | 1.2.2 | [Installa e-Invoice Viewer per Thunderbird](https://addons.thunderbird.net/addon/e-invoice-viewer/) |
+| Thunderbird 128 o successivo | 1.3.1 | [Installa e-Invoice Viewer per Thunderbird](https://addons.thunderbird.net/addon/e-invoice-viewer/) |
 | Outlook classico per Windows | 0.1.7 — anteprima pubblica | [Scarica il pacchetto ZIP](https://github.com/ghedy/e-invoiceviewer/releases/tag/outlook-v0.1.7) · [Istruzioni Outlook](outlook/classic/README.md) |
 | Android 8.0 o successivo | 1.0 | [Scarica APK](https://github.com/ghedy/e-invoiceviewer/releases/tag/android-v1.0) · [Istruzioni](https://quadra.acortina.it/e-invoiceviewer-android.html) |
 
@@ -50,6 +50,16 @@ Per preparare nuove release: [istruzioni per GitHub Desktop](docs/GITHUB-DESKTOP
 
 Apri file XML, P7M ed EML da Android o dal selettore dell’app. Per le PEC in Thunderbird per Android, scarica il messaggio completo, apri l’allegato `postacert.eml` e scegli **e-Invoice Viewer**. Il comando **Stampa** apre la stampa di sistema, dove puoi anche salvare un PDF. L’app elabora i file sul dispositivo.
 
+## Novità Thunderbird 1.3.1
+
+**[Versione 1.3.1 approvata e pubblicata su Thunderbird Add-ons il 17 dicembre 2026](https://addons.thunderbird.net/addon/e-invoice-viewer/)**. Puoi usare **Scarica PDF** per generare una copia A4 della fattura visualizzata e scegliere dove salvarla. Il PDF generato contiene immagini e non sostituisce l'originale XML/P7M.
+
+I download delle fatture finiscono in **Fatture** nella cartella dei download di Thunderbird. Per il recupero manuale seleziona Fatture nella destinazione predefinita di Thunderbird per confrontare i file presenti, oppure conferma che sia vuota. La selezione non cambia la destinazione. Dopo l'aggiornamento attiva esplicitamente il download automatico nelle preferenze se lo desideri.
+
+In alternativa puoi scegliere **Cartella personalizzata (VFS)** e premere **Sfoglia**. Il permesso facoltativo di gestione dei componenti serve a individuare i provider. Per una cartella del PC servono Local Home Folder Access e il relativo programma di supporto. OPFS usa lo spazio privato dell'estensione. Un provider remoto riceve gli originali. Il confronto nella cartella scelta avviene a ogni scansione. Se cambi destinazione, riattiva il download automatico se lo desideri.
+
+Puoi salvare automaticamente le fatture XML e P7M ricevute via PEC. Gli originali vengono divisi per codice fiscale del destinatario. Il salvataggio automatico è disattivato all’installazione. Puoi anche recuperare le fatture già presenti in una cartella di Thunderbird, lasciando disattivato il salvataggio automatico. In assenza del codice fiscale viene usata la partita IVA. Se mancano entrambi, la fattura finisce in `Da_verificare`. Il recupero esamina soltanto la cartella di posta selezionata.
+
 ## Funzioni
 
 - Fatture XML e contenuto XML di buste P7M/CMS, senza verifica della firma.
@@ -66,7 +76,7 @@ Per mantenere i riempimenti grigi e colorati in stampa può essere necessario at
 
 Richiede Thunderbird **128 o successivo**. Funzionamento, grafica e stampa sono stati confermati dall’autore nel proprio ambiente; non è stata eseguita una matrice completa di versioni e sistemi operativi.
 
-Sono disponibili [16 test automatici e una checklist di collaudo](docs/TESTING.md). I limiti e gli interventi di revisione sono descritti in [REVIEW.md](docs/REVIEW.md).
+Sono disponibili [26 test automatici e una checklist di collaudo](docs/TESTING.md). I limiti e gli interventi di revisione sono descritti in [REVIEW.md](docs/REVIEW.md).
 
 ## Sicurezza e riservatezza
 
@@ -78,7 +88,7 @@ L’estensione **non verifica firme digitali, certificati, revoche o validità f
 
 Limiti: 20 MiB per XML/P7M, 10 MiB per allegato incorporato, 200 parti MIME esaminate e massimo cinque livelli di messaggi contando quello esterno. DTD ed entità XML sono rifiutate. Il rendering avviene in una cornice senza script e senza risorse remote.
 
-Nessuna telemetria o trasmissione delle fatture. La preferenza sui mittenti è salvata localmente; i documenti visualizzati restano in memoria e gli eventuali download sono richiesti dall’utente. [Informativa completa](PRIVACY.md).
+La visualizzazione e la generazione del PDF avvengono localmente, senza telemetria. Il download automatico degli originali richiede l'attivazione esplicita. Se scegli un provider VFS remoto, questo riceve i file da archiviare. [Informativa completa](PRIVACY.md).
 
 Per segnalare problemi non allegare documenti reali o dati cliente. Per vulnerabilità leggi [SECURITY.md](SECURITY.md).
 

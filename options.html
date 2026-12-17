@@ -6,12 +6,44 @@
 <p data-i18n="prefsDefault">By default, only invoices with a declared sender in the pec.fatturapa.it domain are considered, including inside postacert.eml.</p>
 <label><input id="allow-any" type="checkbox"> <span data-i18n="prefsAny">Allow invoices from any sender</span></label>
 <p data-i18n="prefsSafety">The sender field can be forged. This filter does not authenticate certified email or detect malware. Turning it off lets you view forwarded invoices and invoices from other senders. Digital signatures are not verified. The same content limits always apply.</p>
+<h2 data-i18n="destinationTitle"></h2>
+<label><input type="radio" name="destination" id="default-mode" disabled> <span data-i18n="defaultMode"></span></label>
+<label><input type="radio" name="destination" id="custom-mode" disabled> <span data-i18n="customMode"></span></label>
+<button type="button" id="choose-folder" disabled data-i18n="browseFolder"></button>
+<div id="picker-notice" hidden style="margin:8px 0;padding:10px;border:1px solid currentColor">
+    <span id="picker-status" role="status"></span>
+    <button type="button" id="focus-picker" data-i18n="focusPicker"></button>
+</div>
+<p data-i18n="customHelp"></p>
+<p id="custom-path" hidden style="overflow-wrap:anywhere"></p>
+<div id="default-info">
+<p data-i18n="destinationHelp"></p>
+<button type="button" id="open-default" data-i18n="openDefault"></button>
+<p id="history-path" style="overflow-wrap:anywhere" role="status"></p>
+<button type="button" id="history-show" hidden data-i18n="showDownload"></button>
+</div>
+<h2 data-i18n="archiveFolder"></h2>
+<label><input type="checkbox" disabled id="archive-enabled"> <span data-i18n="archiveEnable"></span></label>
+<p data-i18n="archiveHelp"></p>
+<p id="archive-status" role="status"></p>
+<h2 data-i18n="historyTitle"></h2>
+<p data-i18n="historyHelp"></p>
+<label><span data-i18n="historySource"></span> <select id="history-source"><option value="" data-i18n="historyChoose"></option></select></label>
+<div id="default-check">
+<p data-i18n="downloadHelp"></p>
+<input type="file" id="disk-files" webkitdirectory multiple hidden>
+<p><label><input id="disk-empty" type="checkbox"> <span data-i18n="emptyFolder"></span></label></p>
+</div>
+<button type="button" id="history-download" disabled data-i18n="downloadHistory"></button>
+<button type="button" id="history-stop" hidden data-i18n="historyStop"></button>
+<p id="history-status" role="status"></p>
 <p id="status" role="status"></p>
 <hr>
 <p data-i18n="stylesheetCredit">The stylesheet is owned by AssoSoftware and is distributed free of charge under its terms.</p>
 <p><a href="https://www.assosoftware.it/wp-content/uploads/2022/09/licenza_AssoInvoice_1.0.0.pdf" target="_blank" rel="noopener noreferrer" data-i18n="stylesheetTerms">AssoSoftware terms of use</a></p>
-<p><span data-i18n="author">e-Invoice Viewer by Edoardo Ghedina</span> · <a href="https://quadra.acortina.it" target="_blank" rel="noopener noreferrer" data-i18n="otherPrograms">Explore the author’s other programs</a> · <a href="https://github.com/ghedy" target="_blank" rel="noopener noreferrer" data-i18n="githubProfile">GitHub profile</a></p>
+<p><span data-i18n="author">e-Invoice Viewer by Edoardo Ghedina</span> &middot; <a href="https://quadra.acortina.it" target="_blank" rel="noopener noreferrer" data-i18n="otherPrograms">Explore the author&rsquo;s other programs</a> &middot; <a href="https://github.com/ghedy" target="_blank" rel="noopener noreferrer" data-i18n="githubProfile">GitHub profile</a></p>
 <script src="shared/localize.js"></script>
 <script src="options.js"></script>
+<script src="archive-options.js"></script>
 </body></html>
 

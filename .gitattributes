@@ -3,3 +3,19 @@ shared/assets/assofattura.xsl -text
 *.png binary
 *.pdf binary
 *.eml -text
+
+# Preserve approved 1.3.1 XPI text line endings on checkout.
+PRIVACY.md text eol=crlf
+THIRD_PARTY_NOTICES.md text eol=crlf
+_locales/en/messages.json text eol=crlf
+_locales/it/messages.json text eol=crlf
+archive-options.js text eol=crlf
+archive.js text eol=crlf
+invoice-frame.html text eol=crlf
+manifest.json text eol=crlf
+options.html text eol=crlf
+options.js text eol=crlf
+shared/core.js text eol=crlf
+shared/localize.js text eol=crlf
+vfs-client/vfs-client.mjs text eol=crlf
+viewer.html text eol=crlf

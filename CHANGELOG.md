@@ -1,5 +1,16 @@
 # Novità
 
+## 1.3.1 - 17 dicembre 2026
+
+- Approvata e pubblicata nel [catalogo Thunderbird Add-ons](https://addons.thunderbird.net/addon/e-invoice-viewer/).
+- Generazione e salvataggio del PDF A4 dalla fattura visualizzata, con correzione dei bordi delle celle.
+- Recupero delle fatture originali XML/P7M da una cartella di posta e download automatico facoltativo dei nuovi messaggi SdI.
+- Organizzazione per destinatario, controllo dei duplicati e memorizzazione dell'ultima casella selezionata.
+- Destinazione predefinita di Thunderbird oppure cartella personalizzata tramite VFS.
+- Rimossa la precedente API sperimentale di accesso al filesystem.
+
+[Note di rilascio](docs/RELEASE-v1.3.1.md).
+
 ## 1.2.2 — 11 novembre 2026
 
 - Corretta l’apertura delle fatture XML con istruzioni di elaborazione prima dell’elemento principale, come la dichiarazione del foglio di stile.

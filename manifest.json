@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "e-Invoice Viewer",
-  "version": "1.2.2",
+  "version": "1.3.1",
   "description": "__MSG_description__",
   "browser_specific_settings": {
     "gecko": {
@@ -11,12 +11,16 @@
   },
   "permissions": [
     "messagesRead",
-    "storage"
+    "downloads",
+    "storage",
+    "accountsRead"
   ],
+  "optional_permissions": ["management"],
   "background": {
     "scripts": [
       "shared/core.js",
-      "background.js"
+      "background.js",
+      "archive.js"
     ]
   },
   "message_display_action": {

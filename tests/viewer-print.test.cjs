@@ -32,6 +32,7 @@ function viewerHarness() {
             const element = new Element(tag);
             if (tag === "iframe") {
                 element.contentWindow = { focus() {}, print() { printed++; } };
+                element.contentDocument = { head: new Element("head"), body: new Element("body"), importNode: node => ({ ...node }) };
                 frames.push(element);
             }
             return element;
@@ -53,6 +54,7 @@ function viewerHarness() {
             const head = new Element("head");
             output = {
                 head,
+                querySelectorAll: () => head.children,
                 querySelector: selector => selector === "head" ? head : selector === "#fattura-container" ? { textContent: "Fattura di prova" } : null,
                 createElement: tag => new Element(tag),
                 documentElement: { outerHTML: "<html><head></head><body>Fattura di prova</body></html>" }
@@ -98,7 +100,63 @@ test("print stays disabled until the selected invoice frame finishes loading", a
     button.listeners.click();
     assert.equal(h.printed, 1);
     assert.equal(h.frames[0].attributes.sandbox, "allow-same-origin allow-modals");
-    assert.ok(h.output.head.children.some(node => node.attributes.content?.includes("script-src 'none'")));
+    assert.equal(h.frames[0].src, "invoice-frame.html");
+    assert.equal(h.frames[0].contentDocument.body.children[0].textContent, "Fattura di prova");
+    assert.equal(h.frames[0].contentDocument.title, "fattura-0.xml");
+    const shell = fs.readFileSync(require.resolve("../invoice-frame.html"), "utf8");
+    assert.match(shell, /default-src 'none'; script-src 'none'/);
+});
+
+test("PDF download follows the selected preview and handles export errors", async () => {
+    const h = viewerHarness();
+    const button = h.elements.get("download-pdf");
+    assert.equal(button.disabled, true);
+    await h.settle();
+    h.frames[0].listeners.load();
+    assert.equal(button.disabled, false);
+    let selected;
+    h.context.invoicePdf = async doc => { selected = doc.title; throw new Error(); };
+    await button.listeners.click();
+    assert.equal(selected, "fattura-0.xml");
+    assert.equal(h.elements.get("print-status").textContent, messages.pdfFailed.message);
+    assert.equal(button.disabled, false);
+    await vm.runInContext("showInvoice(1)", h.context);
+    assert.equal(button.disabled, true);
+    h.frames[1].listeners.load();
+    await button.listeners.click();
+    assert.equal(selected, "fattura-1.xml");
+});
+
+test("Save As waits for completion and reports the actual PDF path", async () => {
+    const h = viewerHarness();
+    await h.settle();
+    h.frames[0].listeners.load();
+    h.frames[0].contentDocument.title = "IT_001.xml.p7m";
+    h.context.invoicePdf = async () => new Blob(["pdf"]);
+    h.context.setTimeout = setImmediate;
+    let request, polls = 0;
+    h.context.browser.downloads = {
+        async download(options) { request = options; return 43; },
+        async search({ id }) {
+            assert.equal(id, 43);
+            return [++polls === 1 ? { state: "in_progress" } :
+                { state: "complete", filename: "C:\\Prove\\scelta.pdf" }];
+        }
+    };
+    const button = h.elements.get("download-pdf");
+    await button.listeners.click();
+    assert.equal(request.saveAs, true);
+    assert.equal(request.filename, "IT_001.pdf");
+    assert.equal(polls, 2);
+    assert.equal(h.elements.get("print-status").textContent, "PDF salvato in C:\\Prove\\scelta.pdf");
+    assert.equal(button.disabled, false);
+    h.context.browser.downloads.search = async () => [{ state: "interrupted", error: "FILE_FAILED" }];
+    await button.listeners.click();
+    assert.equal(h.elements.get("print-status").textContent, messages.pdfSaveFailed.message);
+    h.context.browser.downloads.download = async () => { throw new Error("Download canceled by user"); };
+    await button.listeners.click();
+    assert.equal(h.elements.get("print-status").textContent, messages.pdfCanceled.message);
+    assert.equal(button.disabled, false);
 });
 
 test("a previous frame cannot enable printing after selecting a different invoice", async () => {

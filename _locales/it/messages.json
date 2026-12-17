@@ -1,4 +1,37 @@
 {
+  "downloadPdf": {
+    "message": "Scarica PDF"
+  },
+  "downloadHistory": {
+    "message": "Scarica tutte le fatture della casella"
+  },
+  "downloadHelp": {
+    "message": "Quando premi il pulsante, seleziona la cartella Fatture nella posizione predefinita di Thunderbird. Il confronto legge gli XML e P7M nelle sottocartelle dei destinatari. La selezione serve solo per il confronto e non cambia la destinazione."
+  },
+  "showDownload": {
+    "message": "Mostra file nella cartella"
+  },
+  "showFailed": {
+    "message": "File non disponibile nella cronologia. Apri la cartella predefinita o verifica il percorso registrato."
+  },
+  "pdfPreparing": {
+    "message": "Preparazione del PDF in corso…"
+  },
+  "pdfSaving": {
+    "message": "Salvataggio del PDF in corso…"
+  },
+  "pdfSaved": {
+    "message": "PDF salvato in $1"
+  },
+  "pdfCanceled": {
+    "message": "Salvataggio annullato."
+  },
+  "pdfSaveFailed": {
+    "message": "Salvataggio del PDF non confermato. Prova con Stampa fattura."
+  },
+  "pdfFailed": {
+    "message": "Impossibile creare il PDF. Prova con Stampa fattura."
+  },
   "attachmentFailed": {
     "message": "Impossibile aprire l’allegato: contenuto non valido, oltre 10 MiB o apertura non riuscita."
   },
@@ -178,5 +211,113 @@
   },
   "xmlRejected": {
     "message": "XML non consentito o troppo grande."
+  },
+  "archiveFolder": {
+    "message": "Download automatico"
+  },
+  "archiveEnable": {
+    "message": "Scarica automaticamente le nuove fatture ricevute via PEC dal SdI"
+  },
+  "archiveHelp": {
+    "message": "Il download automatico riguarda tutti gli account ed è disattivato finché non lo abiliti."
+  },
+  "archiveFailed": {
+    "message": "Ultimo errore di salvataggio o lettura della posta:"
+  },
+  "historyTitle": {
+    "message": "Recupera fatture dalle vecchie PEC"
+  },
+  "historyHelp": {
+    "message": "Scegli la casella e la cartella da esaminare. Puoi recuperare le fatture anche se il download automatico è disattivato."
+  },
+  "historySource": {
+    "message": "Casella di posta"
+  },
+  "historyChoose": {
+    "message": "Scegli una casella…"
+  },
+  "historyStop": {
+    "message": "Interrompi"
+  },
+  "history_running": {
+    "message": "Recupero in corso."
+  },
+  "history_stopping": {
+    "message": "Interruzione in corso."
+  },
+  "history_stopped": {
+    "message": "Recupero interrotto."
+  },
+  "history_done": {
+    "message": "Recupero completato."
+  },
+  "history_failed": {
+    "message": "Errore durante il recupero."
+  },
+  "historyCounts": {
+    "message": "Messaggi esaminati: $1 · Fatture salvate: $2 · Già presenti: $3 · Errori: $4"
+  },
+  "destinationTitle": {
+    "message": "Destinazione delle fatture"
+  },
+  "destinationHelp": {
+    "message": "Gli originali XML e P7M vengono salvati in Fatture / destinatario, nella posizione predefinita di Thunderbird per file e allegati. Anche con «Chiedi ogni volta» attivo, il download degli originali procede senza richieste. Per il PDF scegli dove salvare."
+  },
+  "openDefault": {
+    "message": "Apri la cartella predefinita di Thunderbird"
+  },
+  "lastFolder": {
+    "message": "Ultima cartella di salvataggio:"
+  },
+  "registeredFolder": {
+    "message": "Cartella registrata nella versione precedente:"
+  },
+  "unknownFolder": {
+    "message": "Il percorso completo comparirà dopo il primo salvataggio."
+  },
+  "emptyFolder": {
+    "message": "Ho verificato che la cartella Fatture sia vuota o non esista. Scarica senza confronto (se contiene file potresti creare copie)."
+  },
+  "checkingDisk": {
+    "message": "Controllo dei file sul PC in corso…"
+  },
+  "noFiles": {
+    "message": "Nessun file selezionato. Se la cartella Fatture è vuota, spunta la casella e riprova."
+  },
+  "folderFailed": {
+    "message": "Seleziona la cartella Fatture, non quella del singolo destinatario. Verifica che i file siano leggibili."
+  },
+  "defaultMode": {
+    "message": "Predefinita di Thunderbird"
+  },
+  "customMode": {
+    "message": "Cartella personalizzata (VFS)"
+  },
+  "browseFolder": {
+    "message": "Sfoglia..."
+  },
+  "customHelp": {
+    "message": "Per una cartella del PC servono Local Home Folder Access e il relativo programma di supporto. OPFS indica lo spazio privato dell'estensione. Un provider remoto riceve le fatture. Con VFS i file sono confrontati direttamente nella destinazione scelta."
+  },
+  "privateSpace": {
+    "message": "Spazio privato (OPFS)"
+  },
+  "destinationChanged": {
+    "message": "Destinazione aggiornata. Riattiva il download automatico se lo desideri."
+  },
+  "destinationFailed": {
+    "message": "Impossibile scegliere la cartella. Verifica il permesso di gestione dei componenti e la configurazione del provider."
+  },
+  "focusPicker": {
+    "message": "Porta in primo piano"
+  },
+  "pickerPermission": {
+    "message": "Verifica se Thunderbird ti chiede di autorizzare il permesso per la gestione dei componenti."
+  },
+  "pickerWaiting": {
+    "message": "La scelta della cartella avviene in una finestra separata. Seleziona una cartella o premi Annulla per tornare alle preferenze."
+  },
+  "pickerHint": {
+    "message": "Se la finestra non compare, riprova tra qualche secondo o usa Alt+Tab."
   }
 }

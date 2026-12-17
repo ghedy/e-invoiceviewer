@@ -10,7 +10,7 @@ La parte Thunderbird usa API simulate. L’assenza di dipendenze npm rende la su
 
 Il 16 ottobre 2026 l’autore ha confermato il funzionamento dell’estensione nel proprio ambiente Thunderbird e, dopo gli interventi, ha approvato l’aspetto e la stampa. La versione esatta utilizzata e una matrice di sistemi operativi non sono state raccolte: questo riscontro non certifica tutti i casi sotto elencati.
 
-La suite automatica comprende 16 test, inclusi avvio della stampa, cambio di fattura e gestione degli errori. Le prove grafiche e di stampa reali non sono simulate dalla suite.
+La suite automatica comprende 26 test, inclusi avvio della stampa, cambio di fattura, salvataggio PDF, recupero manuale e automatico degli originali, confronto dei duplicati e selezione della cartella VFS. Le prove grafiche e di stampa reali non sono simulate dalla suite.
 
 ## Esempio sintetico
 

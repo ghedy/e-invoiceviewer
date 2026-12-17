@@ -1,10 +1,55 @@
-/* global InvoiceCore */
+/* global InvoiceCore, invoicePdf */
 "use strict";
 const openedAttachmentUrls = [];
 const token = new URLSearchParams(location.search).get("invoice");
 let selectionGeneration = 0;
 let printableFrame = null;
 const printButton = document.getElementById("print-invoice");
+const pdfButton = document.getElementById("download-pdf");
+
+async function saveInvoicePdf(pdf, filename) {
+    const url = URL.createObjectURL(pdf);
+    try {
+        const id = await browser.downloads.download({ url, filename, saveAs: true });
+        // The returned ID only confirms that the download started.
+        for (let attempt = 0; attempt < 120; attempt++) {
+            const [item] = await browser.downloads.search({ id });
+            if (item?.state === "complete" && item.filename && item.exists !== false) {
+                return browser.i18n.getMessage("pdfSaved", item.filename);
+            }
+            if (item?.error === "USER_CANCELED") return browser.i18n.getMessage("pdfCanceled");
+            if (item?.state !== "in_progress") break;
+            await new Promise(resolve => setTimeout(resolve, 250));
+        }
+        return browser.i18n.getMessage("pdfSaveFailed");
+    } catch (error) {
+        return browser.i18n.getMessage(/cancel/i.test(error.message) ? "pdfCanceled" : "pdfSaveFailed");
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+pdfButton.addEventListener("click", async () => {
+    const frame = printableFrame;
+    if (!frame?.isConnected || pdfButton.disabled) return;
+    pdfButton.disabled = true;
+    const status = document.getElementById("print-status");
+    status.textContent = browser.i18n.getMessage("pdfPreparing");
+    try {
+        const doc = frame.contentDocument;
+        const pdf = await invoicePdf(doc);
+        if (frame !== printableFrame) return;
+        status.textContent = browser.i18n.getMessage("pdfSaving");
+        const base = doc.title.replace(/(?:\.xml)?(?:\.p7m)?$/i, "")
+            .replace(/[\\/:*?"<>|\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, "_").slice(0, 175);
+        const result = await saveInvoicePdf(pdf, (base || "fattura") + ".pdf");
+        if (frame === printableFrame) status.textContent = result;
+    } catch {
+        if (frame === printableFrame) status.textContent = browser.i18n.getMessage("pdfFailed");
+    } finally {
+        if (frame === printableFrame) pdfButton.disabled = false;
+    }
+});
 
 function printInvoice() {
     if (!printableFrame?.isConnected || printButton.disabled) return;
@@ -75,6 +120,7 @@ async function showInvoice(index = 0) {
     const generation = ++selectionGeneration;
     printableFrame = null;
     printButton.disabled = true;
+    pdfButton.disabled = true;
     document.getElementById("print-status").textContent = "";
     const container = document.getElementById("invoice-container");
     container.replaceChildren();
@@ -113,10 +159,6 @@ async function showInvoice(index = 0) {
         if (!result?.documentElement || !result.querySelector("#fattura-container")?.textContent.trim()) {
             throw new Error(browser.i18n.getMessage("emptyTransform"));
         }
-        const policy = result.createElement("meta");
-        policy.setAttribute("http-equiv", "Content-Security-Policy");
-        policy.setAttribute("content", "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'");
-        result.querySelector("head").prepend(policy);
         const printStyle = result.createElement("style");
         printStyle.textContent = `
             @media print {
@@ -133,12 +175,6 @@ async function showInvoice(index = 0) {
             }
         `;
         result.querySelector("head").appendChild(printStyle);
-        let documentTitle = result.querySelector("title");
-        if (!documentTitle) {
-            documentTitle = result.createElement("title");
-            result.querySelector("head").appendChild(documentTitle);
-        }
-        documentTitle.textContent = data.filename;
         const frame = document.createElement("iframe");
         frame.title = browser.i18n.getMessage("invoiceFrame");
         // Same-origin access and modal permission allow the parent to call print().
@@ -147,10 +183,19 @@ async function showInvoice(index = 0) {
         frame.setAttribute("sandbox", "allow-same-origin allow-modals");
         frame.addEventListener("load", () => {
             if (generation !== selectionGeneration || !frame.isConnected) return;
+            // The pinned XSL defines every output element and attribute. Invoice
+            // values are text nodes. Copy the transformed DOM without parsing HTML.
+            const target = frame.contentDocument;
+            target.title = data.filename;
+            for (const style of result.querySelectorAll("head > style")) {
+                target.head.appendChild(target.importNode(style, true));
+            }
+            target.body.replaceChildren(target.importNode(result.querySelector("#fattura-container"), true));
             printableFrame = frame;
             printButton.disabled = false;
+            pdfButton.disabled = false;
         }, { once: true });
-        frame.srcdoc = "<!DOCTYPE html>" + result.documentElement.outerHTML;
+        frame.src = browser.runtime.getURL("invoice-frame.html");
         container.replaceChildren(frame);
         document.getElementById("title").textContent = browser.i18n.getMessage("invoiceFilename", data.filename);
         document.getElementById("security-status").textContent =

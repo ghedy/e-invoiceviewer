@@ -1,4 +1,37 @@
 {
+  "downloadPdf": {
+    "message": "Download PDF"
+  },
+  "downloadHistory": {
+    "message": "Download all invoices in this folder"
+  },
+  "downloadHelp": {
+    "message": "When prompted, select Fatture in Thunderbird's default download location. The comparison reads XML and P7M files in recipient subfolders. Selecting a folder does not change the destination."
+  },
+  "showDownload": {
+    "message": "Show file in folder"
+  },
+  "showFailed": {
+    "message": "File unavailable in download history. Open the default folder or check the recorded path."
+  },
+  "pdfPreparing": {
+    "message": "Preparing PDF…"
+  },
+  "pdfSaving": {
+    "message": "Saving PDF…"
+  },
+  "pdfSaved": {
+    "message": "PDF saved to $1"
+  },
+  "pdfCanceled": {
+    "message": "Save canceled."
+  },
+  "pdfSaveFailed": {
+    "message": "Could not confirm the PDF was saved. Try Print invoice."
+  },
+  "pdfFailed": {
+    "message": "Unable to create the PDF. Try Print invoice."
+  },
   "attachmentFailed": {
     "message": "Unable to open the attachment: invalid content, more than 10 MiB, or opening failed."
   },
@@ -178,5 +211,113 @@
   },
   "xmlRejected": {
     "message": "XML is not allowed or is too large."
+  },
+  "archiveFolder": {
+    "message": "Automatic downloads"
+  },
+  "archiveEnable": {
+    "message": "Automatically download new SdI invoices received by certified mail"
+  },
+  "archiveHelp": {
+    "message": "Automatic downloads apply to all accounts and are off until enabled."
+  },
+  "archiveFailed": {
+    "message": "Last mail or archive error:"
+  },
+  "historyTitle": {
+    "message": "Recover invoices from older certified mail"
+  },
+  "historyHelp": {
+    "message": "Select one mail folder. You can recover invoices even with automatic downloads off."
+  },
+  "historySource": {
+    "message": "Mail folder"
+  },
+  "historyChoose": {
+    "message": "Choose a folder…"
+  },
+  "historyStop": {
+    "message": "Stop"
+  },
+  "history_running": {
+    "message": "Recovery in progress."
+  },
+  "history_stopping": {
+    "message": "Stopping recovery."
+  },
+  "history_stopped": {
+    "message": "Recovery stopped."
+  },
+  "history_done": {
+    "message": "Recovery complete."
+  },
+  "history_failed": {
+    "message": "Recovery error."
+  },
+  "historyCounts": {
+    "message": "Messages checked: $1 · Invoices saved: $2 · Already present: $3 · Errors: $4"
+  },
+  "destinationTitle": {
+    "message": "Invoice destination"
+  },
+  "destinationHelp": {
+    "message": "Original XML and P7M files are saved under Fatture / recipient in the default Thunderbird location for files and attachments. Originals download without prompting even if Always ask is enabled. For PDFs you choose the destination."
+  },
+  "openDefault": {
+    "message": "Open the default Thunderbird folder"
+  },
+  "lastFolder": {
+    "message": "Last save folder:"
+  },
+  "registeredFolder": {
+    "message": "Folder recorded by the previous version:"
+  },
+  "unknownFolder": {
+    "message": "The full path will appear after the first save."
+  },
+  "emptyFolder": {
+    "message": "I checked that Fatture is empty or missing. Skip comparison (existing files may be duplicated)."
+  },
+  "checkingDisk": {
+    "message": "Checking local invoices..."
+  },
+  "noFiles": {
+    "message": "No files selected. If Fatture is empty, check the box and try again."
+  },
+  "folderFailed": {
+    "message": "Select the Fatture folder, not a recipient subfolder. Check that files are readable."
+  },
+  "defaultMode": {
+    "message": "Thunderbird default"
+  },
+  "customMode": {
+    "message": "Custom folder (VFS)"
+  },
+  "browseFolder": {
+    "message": "Browse..."
+  },
+  "customHelp": {
+    "message": "Local folders require Local Home Folder Access and its helper. OPFS is private to this extension. Remote providers receive your invoices. VFS compares files in the selected destination."
+  },
+  "privateSpace": {
+    "message": "Private storage (OPFS)"
+  },
+  "destinationChanged": {
+    "message": "Destination updated. Re-enable automatic downloads if desired."
+  },
+  "destinationFailed": {
+    "message": "Could not select the folder. Check the management permission and provider configuration."
+  },
+  "focusPicker": {
+    "message": "Bring to front"
+  },
+  "pickerPermission": {
+    "message": "Check whether Thunderbird is asking you to grant the management permission."
+  },
+  "pickerWaiting": {
+    "message": "Select a folder in the separate window or click Cancel to return to preferences."
+  },
+  "pickerHint": {
+    "message": "If the window does not appear, retry in a few seconds or switch windows with Alt+Tab."
   }
 }

@@ -81,6 +81,7 @@
             font-weight: 400;
         }
         #print-status {
+            overflow-wrap: anywhere;
             margin: 0 0 8px;
             text-align: center;
         }
@@ -119,7 +120,10 @@
         <p id="attachment-status" role="status"></p>
     </div>
     
-    <p id="print-actions"><button id="print-invoice" class="attachment-button" type="button" disabled data-i18n="print">Print invoice</button></p>
+    <p id="print-actions">
+        <button id="print-invoice" class="attachment-button" type="button" disabled data-i18n="print">Print invoice</button>
+        <button id="download-pdf" class="attachment-button" type="button" disabled data-i18n="downloadPdf">Download PDF</button>
+    </p>
     <p id="print-status" role="status"></p>
 
     <!-- Qui dentro verrà iniettata la fattura trasformata in HTML -->
@@ -128,6 +132,7 @@
     <!-- Questo dice alla pagina di eseguire il file viewer.js -->
     <script src="shared/core.js"></script>
     <script src="shared/localize.js"></script>
-<script src="viewer.js"></script>
+    <script src="shared/invoice-pdf.js"></script>
+    <script src="viewer.js"></script>
 </body>
 </html>

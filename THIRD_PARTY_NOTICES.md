@@ -20,5 +20,9 @@ Questa distribuzione mantiene il file originale e include attribuzione e riferim
 
 Il codice originale del progetto e le icone in `icons/` sono distribuiti con licenza ISC: [LICENSE](LICENSE).
 
-Non sono incluse librerie JavaScript di terzi. Un’eventuale cartella locale `node_modules/` non fa parte del pacchetto.
+Il client VFS indicato di seguito è incluso nel pacchetto. La cartella locale `node_modules/` è esclusa.
 
+
+## Thunderbird VFS Toolkit
+
+Client from thunderbird/webext-support, revision 666831d1458cb6af0fe8f4cd66cb02f46e8b61eb, modules/vfs-toolkit/vfs-client. MPL 2.0, included in vfs-client/LICENSE. In picker.mjs empty lists are cleared with replaceChildren() and Save As uses a download link. In vfs-client.mjs the directory picker reports its window ID to the caller for focus handling.

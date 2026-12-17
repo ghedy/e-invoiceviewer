@@ -7,11 +7,12 @@ import zipfile
 root = Path(__file__).resolve().parents[1]
 manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8-sig"))
 files = [
-    "manifest.json", "background.js", "viewer.html", "viewer.js",
-    "options.html", "options.js", "shared/core.js", "shared/localize.js",
+    "manifest.json", "background.js", "viewer.html", "viewer.js", "invoice-frame.html",
+    "options.html", "options.js", "shared/core.js", "shared/localize.js", "shared/invoice-pdf.js",
     "_locales/en/messages.json", "_locales/it/messages.json",
     "shared/assets/assofattura.xsl", "LICENSE", "THIRD_PARTY_NOTICES.md",
-    "PRIVACY.md",
+    "PRIVACY.md", "archive.js", "archive-options.js", 
+    *[p.relative_to(root).as_posix() for p in (root / "vfs-client").rglob("*") if p.is_file()],
     *[f"icons/invoice-{size}.png" for size in (16, 32, 48, 64, 128)],
 ]
 # Refuse accidental changes to the third-party files covered by separate terms.

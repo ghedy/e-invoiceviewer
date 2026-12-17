@@ -1,6 +1,10 @@
 # Pubblicazione e visibilità
 
-## Stato della preparazione
+## Thunderbird 1.3.1
+
+La versione 1.3.1 è stata approvata e pubblicata nel [catalogo Thunderbird Add-ons](https://addons.thunderbird.net/addon/e-invoice-viewer/) il 17 dicembre 2026. Il pacchetto preparato per la revisione è `dist/e-invoiceviewer-1.3.1.xpi`. Le note di rilascio sono in [RELEASE-v1.3.1.md](RELEASE-v1.3.1.md). La [scheda bilingue](ATN-LISTING.md) descrive anche le opzioni di archiviazione.
+
+## Storico della preparazione della 1.2.0
 
 - Pacchetto 1.2.0 con icone, attribuzione AssoSoftware, condizioni ufficiali e informativa sulla riservatezza.
 - XSL identico byte per byte al download ufficiale; provenienza e hash registrati.
